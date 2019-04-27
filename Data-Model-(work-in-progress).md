@@ -11,7 +11,7 @@
 * Sección
 * Año
 * Semestre
-\\La combinación código-sección-año-semestre es lo que identifica a un curso. Considerar aplicar UNIQUE a esos 4 campos y dejar que Django asigne id numéricos como llave primaria, para fácilar operaciones relacionales.
+\nLa combinación código-sección-año-semestre es lo que identifica a un curso. Considerar aplicar UNIQUE a esos 4 campos y dejar que Django asigne id numéricos como llave primaria, para fácilar operaciones relacionales.
 ## Alumno:
 * Rut (key)
 * Nombres
