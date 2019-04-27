@@ -60,7 +60,7 @@ Esta sería la entidad o conjunto de entidades para almacenar la información de
 * Rúbrica
 * Snapshot integrantes: Integrantes del equipo al momento de dar la presentación. Puede ser diferente de los integrantes del equipo al momento de consultar la información.
 * Presentadores
-* Nivel cumplimiento x evaluación grupo:
+## Nivel cumplimiento x evaluación grupo:
 * Criterio (fk)
 * Nivel cumplimiento (fk)
 * Evaluación de equipo (fk)
