@@ -17,7 +17,7 @@ La combinación código-sección-año-semestre es lo que identifica a un curso. 
 * Nombres
 * Apellidos
 * Equipo (fk)
-Equipo:
+## Equipo:
 * Nombre
 * Curso (fk)
 * Estado: Disuelto/Constituido
