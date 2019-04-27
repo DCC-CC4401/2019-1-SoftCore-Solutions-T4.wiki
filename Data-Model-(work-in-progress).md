@@ -56,7 +56,6 @@ Este es el resumen que puede consultar el alumno con link único y clave. Aquí 
 Esta sería la entidad o conjunto de entidades para almacenar la información de los puntajes asignados por cada evaluador a cada equipo. A continuación, una propuesta de ejemplo rápida, por discutir.
 * Evaluador
 * Evaluación: evaluación general a la que pertenece.
-* Equipo
 * Rúbrica
 * Snapshot integrantes: Integrantes del equipo al momento de dar la presentación. Puede ser diferente de los integrantes del equipo al momento de consultar la información.
 * Presentadores
