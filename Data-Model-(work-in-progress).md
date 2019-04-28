@@ -9,10 +9,10 @@
 
 ## Curso:
 * Nombre
-* Código
-* Sección
-* Año
-* Semestre
+* Código (key)
+* Sección (key)
+* Año (key)
+* Semestre (key)
 
 La combinación código-sección-año-semestre es lo que identifica a un curso.
 
@@ -30,8 +30,8 @@ La combinación código-sección-año-semestre es lo que identifica a un curso.
 La llave sería la combinación Nombre-Curso. 
 
 ## Evaluación (general):
-* Curso (fk)
-* Nombre
+* Curso (key) (fk)
+* Nombre (key)
 * Fecha inicio
 * Fecha término
 * Duración máxima
@@ -44,42 +44,48 @@ Aquí le llamamos evaluación-general solo para distinguirla como una instancia 
 Lo que identifica a una evaluación es su nombre y su curso.
 
 ## Rúbrica:
-* ID
+* ID (key)
 * Nombre
 * Tipo: Template/Instancia
 
-Esta sería una entidad débil porque la llave para identificarla necesita de la evaluación a la cual pertenece. Esto quiere decir que una rúbrica Template no puede pertenecer a ninguna evaluación. Al momento de asignar un "template" a una evaluación, implícitamente se genera una copia "instancia", de manera que si modificamos un template, no se modifiquen las instancias que la usaron en el pasado.
+Esto quiere decir que una rúbrica Template no puede pertenecer a ninguna evaluación. Al momento de asignar un "template" a una evaluación, implícitamente se genera una copia "instancia", de manera que si modificamos un template, no se modifiquen las instancias que la usaron en el pasado.
 
 En este caso, ciertamente podrían existir muchas instancias con el mismo nombre (es decir que varias evaluaciones usen el mismo template como base es válido). Pero igualmente debemos poder distinguir entre ellas, por lo que hace falta un campo ID (por ejemplo, un autoincrement) como llave primaria para que identifique a cada rúbrica, incluso a aquellas que son instancias del mismo nombre.
 
-Por otra parte, un constraint adicional es que no pueden haber dos rúbricas template con el mismo nombre. Otra forma de representar esto es con herencia.
+Por otra parte, un constraint adicional es que no pueden haber dos rúbricas template con el mismo nombre. Otra forma de representar esto es con herencia
 
 ## Criterio:
+* ID (key)
 * Rúbrica (fk)
 * Texto (descripción del criterio)
 
+Un criterio se identifica a alto nivel por su contenido semántico. Pero no podemos derivar su semántica trivialmente del texto. Esto quiere decir que no tiene mucho sentido ponerle llave primaria al texto. Por ejemplo, dos criterios de una misma rúbrica podrían ser iguales excepto por una letra y se considerarían distintos en la base de datos. Para poder deducir correctamente cuales son sus niveles de cumplimiento, parece más sensato limitarse a distinguirlas por un ID autogenerado.
+
 ## Nivel de cumplimiento:
+* ID (key)
 * Texto: descripción del nivel de cumplimiento.
 * Criterio (fk)
 * Puntaje asociado
 
-# Pendientes
-A continuación se presentan algunas posibles entidades que falta definir, y sus propuestas iniciales:
-## Resumen de evaluación (para alumno):
-* URL (unique)
-* Contraseña
-* Evaluación-general (fk)
-* Equipo (fk)
+Al igual que en el caso de la entidad criterio, no tiene sentido la llave primaria por el texto. Si necesitamos identificarlos, es más útil un ID autogenerado.
 
-Este es el resumen que puede consultar el alumno con link único y clave. Aquí probablemente la combinación info-evaluación/equipo sería UNIQUE. Por separado, URL también debería ser UNIQUE. Probablemente usaríamos id generado por Django como llave primaria aquí también.
 ## Evaluación de equipo:
-Esta sería la entidad o conjunto de entidades para almacenar la información de los puntajes asignados por cada evaluador a cada equipo. A continuación, una propuesta de ejemplo rápida, por discutir.
+Esta sería la entidad para almacenar la información de los puntajes asignados por cada evaluador a cada equipo, para una evaluación (general).
 * Evaluador
 * Evaluación: evaluación general a la que pertenece.
 * Rúbrica
 * Snapshot integrantes: Integrantes del equipo al momento de dar la presentación. Puede ser diferente de los integrantes del equipo al momento de consultar la información.
 * Presentadores
+
 ## Nivel cumplimiento x evaluación grupo:
 * Criterio (fk)
 * Nivel cumplimiento (fk)
 * Evaluación de equipo (fk)
+
+## LinksResumen (Resumen de evaluación para alumno):
+* URL (unique)
+* Contraseña
+* Evaluación-general (fk)
+* Equipo (fk)
+
+Este es el resumen que puede consultar el alumno con link único y clave. Aquí probablemente la combinación Evaluación-general/equipo sería UNIQUE. Por separado, URL también debería ser UNIQUE. Probablemente usaríamos id generado por Django como llave primaria aquí también.
