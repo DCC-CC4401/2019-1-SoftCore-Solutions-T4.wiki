@@ -82,6 +82,8 @@ Esta sería la entidad para almacenar la información de los puntajes asignados 
 * Nivel cumplimiento (fk)
 * Evaluación de equipo (fk)
 
+Para la evaluación de un equipo particular, cada criterio debe tener un nivel de cumplimiento logrado, de entre todos los posibles. Quizás no hace falta el criterio en esta tabla.
+
 ## LinksResumen (Resumen de evaluación para alumno):
 * URL (unique)
 * Contraseña
