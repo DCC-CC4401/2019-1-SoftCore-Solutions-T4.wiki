@@ -71,23 +71,25 @@ Al igual que en el caso de la entidad criterio, no tiene sentido la llave primar
 
 ## Evaluación de equipo:
 Esta sería la entidad para almacenar la información de los puntajes asignados por cada evaluador a cada equipo, para una evaluación (general).
-* Evaluador
-* Evaluación: evaluación general a la que pertenece.
-* Rúbrica
-* Snapshot integrantes: Integrantes del equipo al momento de dar la presentación. Puede ser diferente de los integrantes del equipo al momento de consultar la información.
-* Presentadores
+* Evaluador (fk): de la tabla usuario
+* Evaluación (fk) (key): evaluación general a la que pertenece.
+* Equipo (fk) (key)
+* Snapshot integrantes: Integrantes del equipo al momento de dar la presentación. Puede ser diferente de los integrantes del equipo al momento de consultar la información. Considerar implementar en tabla aparte.
+* Presentadores (fk): De la tabla alumnos
+
+Una evaluación de equipo se identifica por medio del equipo y la evaluación (general).
 
 ## Nivel cumplimiento x evaluación grupo:
-* Criterio (fk)
+* Criterio (fk) (key)
 * Nivel cumplimiento (fk)
-* Evaluación de equipo (fk)
+* Evaluación de equipo (fk) (key)
 
-Para la evaluación de un equipo particular, cada criterio debe tener un nivel de cumplimiento logrado, de entre todos los posibles. Quizás no hace falta el criterio en esta tabla.
+Para la evaluación de un equipo particular, cada criterio debe tener un nivel de cumplimiento logrado, de entre todos los posibles.
 
 ## LinksResumen (Resumen de evaluación para alumno):
-* URL (unique)
+* URL (key)
 * Contraseña
 * Evaluación-general (fk)
 * Equipo (fk)
 
-Este es el resumen que puede consultar el alumno con link único y clave. Aquí probablemente la combinación Evaluación-general/equipo sería UNIQUE. Por separado, URL también debería ser UNIQUE. Probablemente usaríamos id generado por Django como llave primaria aquí también.
+Este es el resumen que puede consultar el alumno con link único y clave. Aquí probablemente la combinación Evaluación-general/equipo sería UNIQUE.
